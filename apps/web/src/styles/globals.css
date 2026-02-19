@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Orbitron:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables — Pergaminho (Light) ──────────────────────────────────── */
+@layer base {
+  :root {
+    --background:        45 40% 96%;     /* creme envelhecido */
+    --foreground:        30 25% 15%;     /* marrom escuro */
+    --card:              42 38% 92%;
+    --card-foreground:   30 25% 15%;
+    --popover:           42 38% 92%;
+    --popover-foreground:30 25% 15%;
+    --primary:           28 65% 40%;     /* âmbar/sépia */
+    --primary-foreground:42 38% 96%;
+    --secondary:         38 30% 85%;
+    --secondary-foreground:30 25% 20%;
+    --muted:             38 25% 88%;
+    --muted-foreground:  30 15% 45%;
+    --accent:            20 70% 50%;     /* laranja antigo */
+    --accent-foreground: 42 38% 96%;
+    --destructive:       0 72% 51%;
+    --border:            35 30% 78%;
+    --input:             35 30% 78%;
+    --ring:              28 65% 40%;
+    --radius:            0.5rem;
+
+    --font-heading: 'Cinzel', serif;
+    --font-body:    'Lora', serif;
+  }
+
+  /* ─── Paranormal (Dark) ───────────────────────────────────────────────────── */
+  .dark {
+    --background:        240 15% 6%;     /* quase preto */
+    --foreground:        270 30% 90%;    /* lilás claro */
+    --card:              240 15% 9%;
+    --card-foreground:   270 30% 90%;
+    --popover:           240 15% 9%;
+    --popover-foreground:270 30% 90%;
+    --primary:           271 100% 65%;   /* roxo neon */
+    --primary-foreground:240 15% 6%;
+    --secondary:         240 15% 14%;
+    --secondary-foreground:270 30% 80%;
+    --muted:             240 15% 12%;
+    --muted-foreground:  270 15% 55%;
+    --accent:            145 100% 54%;   /* verde neon */
+    --accent-foreground: 240 15% 6%;
+    --destructive:       0 85% 60%;
+    --border:            270 25% 20%;
+    --input:             270 25% 20%;
+    --ring:              271 100% 65%;
+
+    --font-heading: 'Orbitron', monospace;
+    --font-body:    'JetBrains Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    transition: background-color 0.3s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Scrollbar customizada */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.5);
+  }
+
+  .dark .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.7), 0 0 40px hsl(var(--primary) / 0.3);
+  }
+}

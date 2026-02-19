@@ -1,0 +1,209 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Chronos Wiki — Prisma Schema
+// Based on TechSpec v1.0
+// ─────────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum GlobalRole {
+  ADMIN
+  USER
+}
+
+enum CampaignRole {
+  MASTER
+  PLAYER
+}
+
+// ─── Identity ────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         GlobalRole @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  profile       Profile?
+  campaigns     CampaignMember[]
+  pagesAuthored Page[]
+  revisions     Revision[]
+
+  @@map("users")
+}
+
+model Profile {
+  id          String  @id @default(uuid())
+  userId      String  @unique @map("user_id")
+  displayName String  @map("display_name")
+  avatarUrl   String? @map("avatar_url")
+  bio         String? @db.Text
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+// ─── Campaign ─────────────────────────────────────────────────────────────────
+
+model Campaign {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String?  @db.Text
+  coverUrl    String?  @map("cover_url")
+  ownerId     String   @map("owner_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  members CampaignMember[]
+  pages   Page[]
+  tags    Tag[]
+  media   Media[]
+
+  @@map("campaigns")
+}
+
+model CampaignMember {
+  campaignId String       @map("campaign_id")
+  userId     String       @map("user_id")
+  role       CampaignRole @default(PLAYER)
+  joinedAt   DateTime     @default(now()) @map("joined_at")
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([campaignId, userId])
+  @@map("campaign_members")
+}
+
+// ─── Wiki ─────────────────────────────────────────────────────────────────────
+
+model Page {
+  id           String   @id @default(uuid())
+  campaignId   String   @map("campaign_id")
+  authorId     String   @map("author_id")
+  parentPageId String?  @map("parent_page_id")
+
+  title     String
+  slug      String
+  content   String   @db.Text
+  excerpt   String?  @db.Text
+  coverUrl  String?  @map("cover_url")
+
+  isPrivate Boolean  @default(false) @map("is_private")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  campaign   Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  author     User      @relation(fields: [authorId], references: [id])
+  parentPage Page?     @relation("PageHierarchy", fields: [parentPageId], references: [id])
+  childPages Page[]    @relation("PageHierarchy")
+
+  outboundLinks PageLink[] @relation("OutboundLinks")
+  inboundLinks  PageLink[] @relation("InboundLinks")
+
+  tags           TagsOnPages[]
+  revisions      Revision[]
+  characterStats CharacterStats?
+
+  @@unique([campaignId, slug])
+  @@map("pages")
+}
+
+model PageLink {
+  fromPageId String @map("from_page_id")
+  toPageId   String @map("to_page_id")
+
+  fromPage Page @relation("OutboundLinks", fields: [fromPageId], references: [id], onDelete: Cascade)
+  toPage   Page @relation("InboundLinks", fields: [toPageId], references: [id], onDelete: Cascade)
+
+  @@id([fromPageId, toPageId])
+  @@map("page_links")
+}
+
+// ─── Tags ─────────────────────────────────────────────────────────────────────
+
+model Tag {
+  id         String @id @default(uuid())
+  campaignId String @map("campaign_id")
+  name       String
+  color      String @default("#6366f1") // hex color
+
+  campaign Campaign      @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  pages    TagsOnPages[]
+
+  @@unique([campaignId, name])
+  @@map("tags")
+}
+
+model TagsOnPages {
+  pageId String @map("page_id")
+  tagId  String @map("tag_id")
+
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([pageId, tagId])
+  @@map("tags_on_pages")
+}
+
+// ─── Character Stats (Ordem Paranormal) ──────────────────────────────────────
+
+model CharacterStats {
+  id           String @id @default(uuid())
+  pageId       String @unique @map("page_id")
+
+  forca        Int    @default(0) // FOR
+  agilidade    Int    @default(0) // AGI
+  inteligencia Int    @default(0) // INT
+  vigor        Int    @default(0) // VIG
+  presenca     Int    @default(0) // PRE
+
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@map("character_stats")
+}
+
+// ─── Revision (Histórico) ─────────────────────────────────────────────────────
+
+model Revision {
+  id        String   @id @default(uuid())
+  pageId    String   @map("page_id")
+  authorId  String   @map("author_id")
+  content   String   @db.Text
+  title     String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  page   Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id])
+
+  @@map("revisions")
+}
+
+// ─── Media ────────────────────────────────────────────────────────────────────
+
+model Media {
+  id           String   @id @default(uuid())
+  campaignId   String   @map("campaign_id")
+  url          String
+  publicId     String?  @map("public_id") // Cloudinary public_id
+  filename     String
+  mimeType     String   @map("mime_type")
+  sizeBytes    Int      @map("size_bytes")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@map("media")
+}
