@@ -3,8 +3,8 @@ import { CampaignRole } from '@prisma/client'
 
 export class AddMemberDto {
   @IsEmail()
-  email: string
+  email!: string
 
   @IsEnum(CampaignRole)
-  role: CampaignRole
+  role!: CampaignRole
 }

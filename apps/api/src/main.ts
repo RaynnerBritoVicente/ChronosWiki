@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core'
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify'
-import { ValidationPipe, Logger } from '@nestjs/common'
+import { ValidationPipe, Logger, INestApplication } from '@nestjs/common'
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger'
 import { ConfigService } from '@nestjs/config'
 import multipart from '@fastify/multipart'
@@ -9,13 +9,16 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter'
 import { TransformInterceptor } from './common/interceptors/transform.interceptor'
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestFastifyApplication>(
+  const app = (await NestFactory.create(
     AppModule,
-    new FastifyAdapter({ logger: true }),
-  )
+    new FastifyAdapter({ 
+      logger: true,
+      bodyLimit: 5 * 1024 * 1024,
+    } as any) as any,
+  )) as unknown as NestFastifyApplication & INestApplication
 
   // ─── Multipart (upload de arquivos) ───────────────────────────────────────
-  await app.register(multipart, {
+  await (app as any).register(multipart, {
     limits: { fileSize: 5 * 1024 * 1024, files: 1 },
   })
 
@@ -36,8 +39,8 @@ async function bootstrap() {
   app.useGlobalFilters(new HttpExceptionFilter())
   app.useGlobalInterceptors(new TransformInterceptor())
 
-  // ─── CORS ─────────────────────────────────────────────────────────────────
-  app.enableCors({
+  // ─── CORS via Fastify ─────────────────────────────────────────────────────
+  await (app as any).register(await import('@fastify/cors'), {
     origin: configService.get<string>('FRONTEND_URL', 'http://localhost:3000'),
     credentials: true,
   })

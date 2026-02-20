@@ -4,9 +4,9 @@ import { IsEmail, IsString } from 'class-validator'
 export class LoginDto {
   @ApiProperty({ example: 'mestre@chronos.dev' })
   @IsEmail()
-  email: string
+  email!: string
 
   @ApiProperty({ example: 'chronos123' })
   @IsString()
-  password: string
+  password!: string
 }

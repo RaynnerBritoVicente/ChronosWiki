@@ -8,25 +8,25 @@ export class UpsertCharacterStatsDto {
   @IsInt()
   @Min(1)
   @Max(5)
-  forca: number
+  forca!: number
 
   @IsInt()
   @Min(1)
   @Max(5)
-  agilidade: number
+  agilidade!: number
 
   @IsInt()
   @Min(1)
   @Max(5)
-  inteligencia: number
+  inteligencia!: number
 
   @IsInt()
   @Min(1)
   @Max(5)
-  vigor: number
+  vigor!: number
 
   @IsInt()
   @Min(1)
   @Max(5)
-  presenca: number
+  presenca!: number
 }

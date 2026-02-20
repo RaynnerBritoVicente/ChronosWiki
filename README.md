@@ -78,7 +78,7 @@ npm run db:generate
 npm run db:seed
 ```
 
-O **pgAdmin** fica disponível em `http://localhost:5050` (admin@chronos.dev / admin).
+O **pgAdmin** fica disponível em `http://localhost:5432` (admin@chronos.dev / admin).
 
 ---
 

@@ -4,7 +4,7 @@ export class CreateCampaignDto {
   @IsString()
   @MinLength(3)
   @MaxLength(80)
-  name: string
+  name!: string
 
   @IsOptional()
   @IsString()

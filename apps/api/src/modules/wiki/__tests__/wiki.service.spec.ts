@@ -7,7 +7,22 @@ import { PrismaService } from '../../../common/database.module'
 
 // ─── Factories ────────────────────────────────────────────────────────────────
 
-function makePage(overrides: Partial<ReturnType<typeof makePage>> = {}) {
+interface MockPage {
+  id: string
+  campaignId: string
+  authorId: string
+  title: string
+  slug: string
+  content: string
+  excerpt: string | null
+  coverUrl: string | null
+  isPrivate: boolean
+  parentPageId: string | null
+  createdAt: Date
+  updatedAt: Date
+}
+
+function makePage(overrides: Partial<MockPage> = {}): MockPage {
   return {
     id:           'page-001',
     campaignId:   'camp-001',

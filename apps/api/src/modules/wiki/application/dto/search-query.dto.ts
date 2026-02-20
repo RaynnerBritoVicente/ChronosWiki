@@ -12,7 +12,7 @@ export class SearchQueryDto {
   @IsString()
   @MinLength(2, { message: 'A busca deve ter pelo menos 2 caracteres' })
   @MaxLength(100)
-  q: string
+  q!: string
 
   @ApiPropertyOptional({
     enum: SearchScope,

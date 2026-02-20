@@ -6,10 +6,10 @@ export class CreateTagDto {
   @IsString()
   @MinLength(1)
   @MaxLength(40)
-  name: string
+  name!: string
 
   @ApiProperty({ example: '#f59e0b', description: 'Cor em hexadecimal (#rrggbb)' })
   @IsString()
   @Matches(/^#[0-9A-Fa-f]{6}$/, { message: 'Cor deve ser um hex válido, ex: #6366f1' })
-  color: string
+  color!: string
 }

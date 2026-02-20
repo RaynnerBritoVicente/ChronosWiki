@@ -67,7 +67,7 @@ export class CampaignService {
 
     if (!campaign) throw new NotFoundException('Campanha não encontrada')
 
-    const isMember = campaign.members.some((m) => m.userId === userId)
+    const isMember = campaign.members.some((m: any) => m.userId === userId)
     if (!isMember) throw new ForbiddenException('Você não é membro desta campanha')
 
     return campaign

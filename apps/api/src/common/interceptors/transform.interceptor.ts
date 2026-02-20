@@ -28,7 +28,7 @@ export interface ApiResponse<T> {
  */
 @Injectable()
 export class TransformInterceptor<T> implements NestInterceptor<T, ApiResponse<T>> {
-  intercept(context: ExecutionContext, next: CallHandler): Observable<ApiResponse<T>> {
+  intercept(context: ExecutionContext, next: CallHandler): Observable<ApiResponse<T>> | Promise<Observable<ApiResponse<T>>> {
     const request = context.switchToHttp().getRequest<FastifyRequest>()
 
     return next.handle().pipe(

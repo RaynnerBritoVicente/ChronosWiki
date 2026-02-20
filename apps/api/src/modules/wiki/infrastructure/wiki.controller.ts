@@ -72,14 +72,6 @@ export class WikiController {
     return this.wikiService.getBacklinks(campaignId, slug, member.role)
   }
 
-  @Get(':slug/revisions')
-  @ApiOperation({ summary: 'Histórico de revisões', description: 'Lista snapshots do histórico em ordem decrescente (sem conteúdo). Use GET /revisions/:id para obter o conteúdo completo.' })
-  @ApiParam({ name: 'slug', example: 'marcos-vieira' })
-  @ApiResponse({ status: 200, description: 'Array de revisões com autor.' })
-  getRevisions(@Param('campaignId') campaignId: string, @Param('slug') slug: string) {
-    return this.wikiService.getRevisions(campaignId, slug)
-  }
-
   @Post()
   @ApiOperation({ summary: 'Criar página', description: 'Cria nova página e sincroniza automaticamente os [[wiki links]] encontrados no conteúdo.' })
   @ApiResponse({ status: 201, description: 'Página criada com tags e metadados.' })

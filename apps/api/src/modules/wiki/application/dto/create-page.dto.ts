@@ -6,11 +6,11 @@ export class CreatePageDto {
   @IsString()
   @MinLength(1)
   @MaxLength(200)
-  title: string
+  title!: string
 
   @ApiProperty({ example: '# Marcos Vieira\nJornalista investigativo. [[Porto de Santos]]', description: 'Conteúdo em Markdown. Use [[Nome da Página]] para criar links internos.' })
   @IsString()
-  content: string
+  content!: string
 
   @ApiPropertyOptional({ example: 'Jornalista investigativo do jornal O Clarim.', maxLength: 500, description: 'Resumo exibido nas listagens. Gerado automaticamente se omitido.' })
   @IsOptional()

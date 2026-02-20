@@ -45,8 +45,14 @@ export class AuthService {
   async me(userId: string) {
     return this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
-      include: { profile: true },
-      omit: { passwordHash: true },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        createdAt: true,
+        updatedAt: true,
+        profile: true,
+      },
     })
   }
 

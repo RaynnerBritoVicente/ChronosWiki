@@ -6,7 +6,7 @@ export class CreateCampaignDto {
   @IsString()
   @MinLength(3)
   @MaxLength(80)
-  name: string
+  name!: string
 
   @ApiPropertyOptional({ example: 'A campanha principal. O Outro Lado aguarda.', maxLength: 500 })
   @IsOptional()

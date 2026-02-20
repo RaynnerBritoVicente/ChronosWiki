@@ -12,10 +12,10 @@ export class CreatePageDto {
   @IsString()
   @MinLength(1)
   @MaxLength(200)
-  title: string
+  title!: string
 
   @IsString()
-  content: string
+  content!: string
 
   @IsOptional()
   @IsString()

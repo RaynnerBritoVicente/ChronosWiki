@@ -8,5 +8,5 @@ export class SetPageTagsDto {
    */
   @IsArray()
   @IsUUID('all', { each: true })
-  tagIds: string[]
+  tagIds!: string[]
 }

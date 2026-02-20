@@ -4,7 +4,7 @@ export class CreateTagDto {
   @IsString()
   @MinLength(1)
   @MaxLength(40)
-  name: string
+  name!: string
 
   /**
    * Cor em hexadecimal — ex: #6366f1
@@ -12,5 +12,5 @@ export class CreateTagDto {
    */
   @IsString()
   @Matches(/^#[0-9A-Fa-f]{6}$/, { message: 'Cor deve ser um hex válido, ex: #6366f1' })
-  color: string
+  color!: string
 }
